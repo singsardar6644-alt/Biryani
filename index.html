@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World!</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biryani is Life 😭</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Falling Biryani Animation */
+        .falling {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            user-select: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Main Content */
+        .container {
+            z-index: 10;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #ff9f43;
+            box-shadow: 0 0 20px #ff9f43;
+        }
+
+        .sad-line {
+            font-style: italic;
+            color: #bdc3c7;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* The Magic Box */
+        .box {
+            width: 150px;
+            height: 150px;
+            background: #ff9f43;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .box:hover {
+            transform: scale(1.1);
+        }
+
+        .box-text {
+            display: none;
+            font-size: 1.5rem;
+            color: #fff;
+            font-weight: bold;
+            animation: heartBeat 1s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 { color: #feca57; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Biryani Chahiye 😭</h1>
+        <p class="sad-line">"Duniya ka saara gham ek taraf, aur bina biryani ki raat ek taraf..."</p>
+        
+        <div class="box" id="biryaniBox" onclick="openBox()">
+            🎁
+            <div id="msg" class="box-text">I LOVE BIRYANI 🥺</div>
+        </div>
+        
+        <p id="begging">Please merako Biryani dheladhoo...</p>
+    </div>
+
+    <script>
+        function openBox() {
+            const box = document.getElementById('biryaniBox');
+            const msg = document.getElementById('msg');
+            box.style.background = "#ee5253";
+            box.innerHTML = "❤️<div style='position:absolute; top:60px; font-size:20px; width:200px'>I LOVE BIRYANI 🥺</div>";
+            
+            // Trigger more falling items on click
+            for(let i=0; i<20; i++) {
+                createFallingItem();
+            }
+        }
+
+        function createFallingItem() {
+            const items = ['Biryani', '🍗', '🍚', 'Biryani', '❤️', 'Extra Aloo'];
+            const div = document.createElement('div');
+            div.className = 'falling';
+            div.innerHTML = items[Math.floor(Math.random() * items.length)];
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            div.style.opacity = Math.random();
+            document.body.appendChild(div);
+
+            // Remove element after animation
+            setTimeout(() => {
+                div.remove();
+            }, 5000);
+        }
+
+        // Constant rain of Biryani
+        setInterval(createFallingItem, 200);
+    </script>
+</body>
+</html>
